@@ -5,13 +5,13 @@ IoT greenhouse climate monitoring and control system using **Raspberry Pi Pico W
 - **Artem Balaniuk** ([@253208-creator](https://github.com/253208-creator)) – System architecture, timer task scheduling, main application logic (`PROJECT.py`), and repository integration
 - **Reshat Uchak** ([@253240-hub](https://github.com/253240-hub)) – BME280 I2C sensor integration, measurement reading, and proportional smoothstep fan control logic
 - **Jan Brančík** ([@270767-jpg](https://github.com/270767-jpg)) – I2C OLED UI (`leddisplay.py`), status LED driver (`rgb_led.py`), and rotary encoder interrupt handling
-- **Danat Pustynnikov** ([@danat22](https://github.com/danat22)) – Hardware schematic, NPN transistor fan driver circuit (`NTE 199`), breadboard wiring, prototype assembly, and component testing
+- **Danat Pustynnikov** ([@danat22](https://github.com/danat22)) – Hardware schematic, N MOSFET fan driver circuit (`NTE 199`), breadboard wiring, prototype assembly, and component testing
 
 ## Component List
 - **Microcontroller:** Raspberry Pi Pico W (RP2040);
 - **Environmental Sensor:** Bosch BME280 Digital Environmental Sensor (measures atmospheric pressure, relative humidity, and temperature via **I2C**);
 - **Display:** 128×64 **I2C OLED Display** (SH1106 controller, address `0x3C`);
-- **Ventilation Driver:** 5V DC brushless fan driven by an **2N7000 transistor** and a $100\text{}\Omega$ base resistor;
+- **Ventilation Driver:** 5V DC brushless fan driven by an **2N7000 MOSFET** and a $100\text{}\Omega$ base resistor;
 - **Status Indicator:** 4-pin common-cathode **RGB LED** module (green = ventilating, red = idle);
 - **User Input:** Incremental Digital Rotary Encoder (`CLK`, `DT`).
 
@@ -32,10 +32,10 @@ IoT greenhouse climate monitoring and control system using **Raspberry Pi Pico W
 |  SH1106 OLED Display  | <------------------------- |                           |
 |     (128x64 px)       |                            +-----+---------------+-----+
 +-----------------------+                                  |               |
-                                              PWM (GP19)   |               | GPIO (GP12, 13, 14)
+                                              PWM (GP19)   |               | GPIO (GP2, 3, 12)
                                                            v               v
                                                  +----------------+ +--------------+
-                                                 |   Transistor   | |   RGB LED    |
+                                                 |   MOSFET   | |   RGB LED    |
                                                  |    (2N7000)    | | (Green/Red)  |
                                                  +-------+--------+ +--------------+
                                                          |
@@ -55,7 +55,7 @@ IoT greenhouse climate monitoring and control system using **Raspberry Pi Pico W
 | **5V Fan Driver** | Gate (via $100\text{}\Omega$ resistor) | `GP19` | `PWM` (200 Hz) | Drain to Fan `-`, Source to `GND`, Fan `+` to `5V / VBUS` |
 | **RGB LED** | `-` / `R` / `G` / `B` | `GND` / `GP14` / `GP13` / `GP12` | Digital Output | Green (`GP13`) when ventilating, Red (`GP14`) when idle |
 
-### Fan & NPN Transistor (`2N7000`) Wiring
+### Fan & N MOSFET (`2N7000`) Wiring
 ```text
 5V (VBUS) --------> [+] 5V DC Fan [-] --------> Drain (D)    [2N7000]
                                                                |
