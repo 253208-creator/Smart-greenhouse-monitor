@@ -8,7 +8,7 @@ IoT greenhouse climate monitoring and control system using **Raspberry Pi Pico W
 - **Danat Pustynnikov** ([@danat22](https://github.com/danat22)) – Hardware schematic, NPN transistor fan driver circuit (`NTE 199`), breadboard wiring, prototype assembly, and component testing
 
 ## Component List
-- **Microcontroller:** Raspberry Pi Pico W (RP2040) with expansion shield;
+- **Microcontroller:** Raspberry Pi Pico W (RP2040);
 - **Environmental Sensor:** Bosch BME280 Digital Environmental Sensor (measures atmospheric pressure, relative humidity, and temperature via **I2C**);
 - **Display:** 128×64 **I2C OLED Display** (SH1106 controller, address `0x3C`);
 - **Ventilation Driver:** 5V DC brushless fan driven by an **2N7000 transistor** and a $100\text{}\Omega$ base resistor;
@@ -65,9 +65,9 @@ GND <------------------------------------------ Source (S)   [2N7000]  ---------
 ```
 
 ## Core Functionality & Timing
-- **Environmental Monitoring (`500 ms` Timer):** A hardware `Timer(-1)` triggers `timer_handler()` every **500 ms** (`2 Hz`) to read ambient temperature (°C), relative humidity (%), and atmospheric pressure (hPa) from the BME280 sensor without blocking execution.
+- **Environmental Monitoring (`500 ms` Timer):** A hardware `Timer(-1)` triggers `timer_handler()` every **500 ms** (`2 Hz`) to read ambient temperature (°C), relative humidity (%), and atmospheric pressure (Pa) from the BME280 sensor without blocking execution.
 - **Real-Time I2C Display:** Shows live sensor readings (`T`, `H`, `P`) alongside the user-defined target temperature (`Tset`) on the 128×64 I2C OLED display.
-- **Interactive Control (`GPIO IRQ`):** Hardware interrupts on `GP17` (`CLK`) and `GP18` (`DT`) (`IRQ_RISING | IRQ_FALLING`) immediately increment or decrement `Tset` by $1\text{ }^\circ\text{C}$ on every encoder detent.
+- **Interactive Control (`GPIO IRQ`):** Hardware interrupts on `GP17` (`CLK`) and `GP18` (`DT`) (`IRQ_RISING | IRQ_FALLING`) immediately increment or decrement `Tset` by $1\text{ }^\circ\text{C}$ on every encoder detent. Also puts monitoring timer on 1 second cooldown.
 - **Smoothstep PWM Ventilation & Kickstart (`200 Hz`):** Computes fan duty cycle smoothly from temperature error $e = T - T_{\text{set}}$ using $x = \text{clamp}(e / 5.0, 0, 1)$, $\text{rpm} = x^2(3 - 2x)$. When starting from standstill (`rpm == 0`) to low duty cycles (`rpm < 0.7`), `set_fan_rpm()` applies a **100 % kickstart pulse for `300 ms`**.
 - **Optical Status Indication:** Whenever `rpm > 0.0`, the RGB LED switches from red (`GP14`) to green (`GP13`) to indicate active cooling.
 - **Fault Handling:** Verifies I2C device presence at startup (`0x3C` / `0x3D` fallback) and raises descriptive diagnostic messages if wiring is disconnected.
@@ -95,7 +95,7 @@ GND <------------------------------------------ Source (S)   [2N7000]  ---------
 
 ### Third-Party & Custom Project Modules (`project/`)
 - `bme280.py` – third-party I2C driver for the Bosch BME280 temperature, humidity, and pressure sensor;
-- `pack/leddisplay.py` – custom `OLED` driver class for the 128×64 I2C SH1106 display;
+- `pack/led_display.py` – custom `OLED` driver class for the 128×64 I2C SH1106 display;
 - `pack/vent.py` – custom PWM fan control module (`set_fan_rpm`) with 300 ms kickstart pulse logic;
 - `pack/rgb_led.py` – custom `RGBLed` status indicator driver (green during ventilation, red when idle);
 - `PROJECT.py` – main application entry point integrating sensors, encoder IRQ, timer loop, and actuators.
