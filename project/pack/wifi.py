@@ -1,9 +1,6 @@
 import network
 import urequests
 import wifi_utils
-SSID = "UREL-SC661-V-2.4G"
-PSWD = "TomFryza"
-THINGSPEAK_WRITE_API_KEY = "M3DCB3HGAEOAUFTL"
 
 API_URL = "https://api.thingspeak.com/update"
 
