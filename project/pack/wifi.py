@@ -1,6 +1,7 @@
 import network
 import urequests
 import wifi_utils
+import config
 
 API_URL = "https://api.thingspeak.com/update"
 
