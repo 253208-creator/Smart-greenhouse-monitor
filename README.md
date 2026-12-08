@@ -45,6 +45,10 @@ IoT greenhouse climate monitoring and control system using **Raspberry Pi Pico W
                                                  +----------------+
 ```
 
+## Code Diagram
+
+<img width="1187" height="1822" alt="image" src="https://github.com/user-attachments/assets/c9ab0cc7-76a5-42e9-8a74-76004a3c6f9e" />
+
 ## Circuit Schematic & Pinout
 
 | Component | Component Pin | Pico W Pin | Bus / Signal | Notes |
