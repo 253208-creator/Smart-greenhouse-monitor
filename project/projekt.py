@@ -3,7 +3,7 @@ import time
 from pack.led_display import OLED
 from pack.vent import set_fan_rpm
 from pack.wifi import WiFiThingSpeak
-from bme280 import BME280
+from pack.bme280 import BME280
 from machine import Timer
 from pack.rgb_led import RGBLed
 
