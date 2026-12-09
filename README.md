@@ -73,7 +73,7 @@ GND <------------------------------------------ Source (S)   [2N7000]  ---------
 - **Real-Time I2C Display:** Shows live sensor readings (`T`, `H`, `P`) alongside the user-defined target temperature (`Tset`) on the 128×64 I2C OLED display.
 - **Interactive Control (`GPIO IRQ`):** Hardware interrupts on `GP17` (`CLK`) and `GP18` (`DT`) (`IRQ_RISING | IRQ_FALLING`) immediately increment or decrement `Tset` by $1\text{ }^\circ\text{C}$ on every encoder detent. Also puts monitoring timer on 1 second cooldown.
 - **Smoothstep PWM Ventilation & Kickstart (`200 Hz`):** Computes fan duty cycle smoothly from temperature error $e = T - T_{\text{set}}$ using $x = \text{clamp}(e / 5.0, 0, 1)$, $\text{rpm} = x^2(3 - 2x)$. When starting from standstill (`rpm == 0`) to low duty cycles (`rpm < 0.7`), `set_fan_rpm()` applies a **100 % kickstart pulse for `300 ms`**.
-- **Optical Status Indication:** Whenever `rpm > 0.0`, the RGB LED switches from red (`GP14`) to green (`GP13`) to indicate active cooling.
+- **Optical Status Indication:** Whenever `rpm > 0.0`, the RGB LED switches from red to green to indicate active cooling.
 - **Fault Handling:** Verifies I2C device presence at startup (`0x3C` / `0x3D` fallback) and raises descriptive diagnostic messages if wiring is disconnected.
 
 ## Five-Week Plan
