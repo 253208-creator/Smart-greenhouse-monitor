@@ -57,7 +57,7 @@ IoT greenhouse climate monitoring and control system using **Raspberry Pi Pico W
 | **I2C OLED (SH1106)** | `VCC` / `GND` / `SCK` / `SDA` | `3V3` / `GND` / `GP5` / `GP4` | `I2C0` (400 kHz) | Shared I2C0 bus (`0x3C`) |
 | **Rotary Encoder** | `+` / `GND` / `CLK` / `DT` | `3V3` / `GND` / `GP17` / `GP18` | Digital Input (`PULL_UP`) | Hardware `IRQ` for `Tset` adjustment |
 | **5V Fan Driver** | Gate (via $100\text{}\Omega$ resistor) | `GP19` | `PWM` (200 Hz) | Drain to Fan `-`, Source to `GND`, Fan `+` to `5V / VBUS` |
-| **RGB LED** | `-` / `R` / `G` / `B` | `GND` / `GP14` / `GP13` / `GP12` | Digital Output | Green (`GP13`) when ventilating, Red (`GP14`) when idle |
+| **RGB LED** | `-` / `R` / `G` / `B` | `GND` / `GP2` / `GP3` / `GP12` | Digital Output | Green when ventilating, Red when idle |
 
 ### Fan & N MOSFET (`2N7000`) Wiring
 ```text
