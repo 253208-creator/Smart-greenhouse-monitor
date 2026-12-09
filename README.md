@@ -133,5 +133,5 @@ Individual hardware verification tests performed prior to system integration (lo
  
 ## Video demonstration
 
-[Demo video](./assets/greenhouse2.mp4)
+[Demo video](./assets/greenhouse.mp4)
 
