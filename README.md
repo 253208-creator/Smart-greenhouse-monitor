@@ -1,3 +1,5 @@
+
+
 # Smart-greenhouse-monitor
 IoT greenhouse climate monitoring and control system using **Raspberry Pi Pico W** and **MicroPython**.
 
@@ -131,5 +133,5 @@ Individual hardware verification tests performed prior to system integration (lo
  
 ## Video demonstration
 
-
+[Demo video](./assets/greenhouse2.mp4)
 
