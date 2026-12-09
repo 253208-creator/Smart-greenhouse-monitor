@@ -128,3 +128,8 @@ Individual hardware verification tests performed prior to system integration (lo
   - `test_rgb_led.py` – common-cathode RGB LED channel and ventilation status signaling test;
   - `test_vent.py` – 5V fan PWM duty cycle and `300 ms` startup kickstart test;
   - `test_wifi.py` – Wi-Fi connection and ThingSpeak API upload verification.
+ 
+## Video demonstration
+
+
+
