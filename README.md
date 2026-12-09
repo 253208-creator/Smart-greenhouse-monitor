@@ -2,7 +2,7 @@
 IoT greenhouse climate monitoring and control system using **Raspberry Pi Pico W** and **MicroPython**.
 
 ## Team Members
-- **Artem Balaniuk** ([@253208-creator](https://github.com/253208-creator)) – System architecture, timer task scheduling, main application logic (`PROJECT.py`), and repository integration
+- **Artem Balaniuk** ([@253208-creator](https://github.com/253208-creator)) – System architecture, timer task scheduling, main application logic (`projekt.py`), RGB LED status signaling (`pack/rgb_led.py`), project poster design, and repository maintenance.
 - **Reshat Uchak** ([@253240-hub](https://github.com/253240-hub)) – BME280 I2C sensor integration, measurement reading, and proportional smoothstep fan control logic
 - **Jan Brančík** ([@270767-jpg](https://github.com/270767-jpg)) – I2C OLED UI (`leddisplay.py`), status LED driver (`rgb_led.py`), and rotary encoder interrupt handling
 - **Danat Pustynnikov** ([@danat22](https://github.com/danat22)) – Hardware schematic, N MOSFET fan driver circuit (`2N7000`), breadboard wiring, prototype assembly, and component testing
