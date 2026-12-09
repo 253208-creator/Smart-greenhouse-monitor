@@ -98,11 +98,16 @@ GND <------------------------------------------ Source (S)   [2N7000]  ---------
 - `time` – initialization delays (`sleep_ms`) and fan startup kickstart timing (`sleep`).
 
 ### Third-Party & Custom Project Modules (`project/`)
-- `bme280.py` – third-party I2C driver for the Bosch BME280 temperature, humidity, and pressure sensor;
-- `pack/led_display.py` – custom `OLED` driver class for the 128×64 I2C SH1106 display;
-- `pack/vent.py` – custom PWM fan control module (`set_fan_rpm`) with 300 ms kickstart pulse logic;
-- `pack/rgb_led.py` – custom `RGBLed` status indicator driver (green during ventilation, red when idle);
-- `PROJECT.py` – main application entry point integrating sensors, encoder IRQ, timer loop, and actuators.
+- `pack/`
+  - `__init__.py` – python module locator;
+  - `config.py` – wifi settings;
+  - `wifi.py` – wifi upload module;
+  - `wifi_utils.py` – wifi module utilities;
+  - `bme280.py` – third-party I2C driver for the Bosch BME280 temperature, humidity, and pressure sensor;
+  - `led_display.py` – custom `OLED` driver class for the 128×64 I2C SH1106 display;
+  - `vent.py` – custom PWM fan control module (`set_fan_rpm`) with 300 ms kickstart pulse logic;
+  - `rgb_led.py` – custom `RGBLed` status indicator driver (green during ventilation, red when idle);
+- `project.py` – main application entry point integrating sensors, encoder IRQ, timer loop, and actuators.
 
 ## Component Tests (Week 2 Verification)
 
