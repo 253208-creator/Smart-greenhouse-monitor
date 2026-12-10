@@ -135,3 +135,5 @@ Individual hardware verification tests performed prior to system integration (lo
 
 [Download demo video here](greenhouse.mp4)
 
+https://github.com/user-attachments/assets/d64c458c-2e20-4a76-b3f4-43fbcd3529ad
+
