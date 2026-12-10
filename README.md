@@ -137,3 +137,5 @@ Individual hardware verification tests performed prior to system integration (lo
 
 https://github.com/user-attachments/assets/d64c458c-2e20-4a76-b3f4-43fbcd3529ad
 
+## ThingSpeak public view
+https://thingspeak.mathworks.com/channels/3606634
